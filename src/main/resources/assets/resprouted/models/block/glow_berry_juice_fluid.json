@@ -1,0 +1,6 @@
+{
+  "parent": "block/water",
+  "textures": {
+    "particle": "resprouted:block/fluid/glow_berry_juice_overlay"
+  }
+}

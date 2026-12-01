@@ -26,7 +26,6 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModBlocks.OLIVE_WOOD.asItem())
                 .add(ModBlocks.STRIPPED_OLIVE_LOG.asItem())
         ;
-
         getOrCreateTagBuilder(ItemTags.PLANKS)
                 .add(ModBlocks.IRONWOOD_PLANKS.asItem())
                 .add(ModBlocks.OLIVE_PLANKS.asItem())
@@ -55,6 +54,9 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
         getOrCreateTagBuilder(ModTags.Items.IRON_BERRIES)
                 .add(ModItems.IRON_BERRIES);
+
+        getOrCreateTagBuilder(ModTags.Items.TALLOW)
+                .add(ModItems.TALLOW);
 
         getOrCreateTagBuilder(ModTags.Items.GRAPES)
                 .add(ModItems.GRAPES);
@@ -87,10 +89,9 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 
         getOrCreateTagBuilder(ModTags.Items.IRON_DUST)
                 .add(ModItems.IRON_DUST);
-
         getOrCreateTagBuilder(ModTags.Items.COPPER_NUGGET)
-                .add(ModItems.COPPER_NUGGET);
-
+                .add(ModItems.COPPER_NUGGET)
+        ;
         getOrCreateTagBuilder(ModTags.Items.DUSTS)
                 .add(ModItems.IRON_DUST)
                 .add(ModItems.GOLDEN_DUST)
@@ -98,16 +99,82 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.TINY_GOLDEN_DUST)
                 .add(ModItems.TINY_GLOWSTONE_DUST)
         ;
-
         getOrCreateTagBuilder(ModTags.Items.CROPS)
                 .add(ModItems.TOMATO)
                 .add(ModItems.CHILI_PEPPER)
                 .add(ModItems.GRAPES)
         ;
-        getOrCreateTagBuilder(ModTags.Items.CAN_BE_OILED)
-                .add(ModItems.TOMATO)
-                .add(Items.COOKED_PORKCHOP)
+        getOrCreateTagBuilder(ModTags.Items.GLASS_BOTTLES)
+                .add(ModItems.ALE_WORT_BOTTLE)
+                .add(ModItems.GRAPE_JUICE_BOTTLE)
+                .add(ModItems.APPLE_JUICE_BOTTLE)
+                .add(ModItems.GOLDEN_APPLE_JUICE_BOTTLE)
+                .add(ModItems.GLOW_BERRY_JUICE_BOTTLE)
+                .add(ModItems.IRON_BERRY_JUICE_BOTTLE)
+                .add(ModItems.SWEET_BERRY_JUICE_BOTTLE)
+                .add(ModItems.VANTA_OIL_BOTTLE)
+                .add(ModItems.OLIVE_OIL_BOTTLE)
+                .add(ModItems.SUGAR_CANE_JUICE_BOTTLE)
         ;
+        getOrCreateTagBuilder(ModTags.Items.FUELS)
+                .add(Items.CHARCOAL)
+        ;
+        getOrCreateTagBuilder(ModTags.Items.CAN_BE_OILED)
+                .add(Items.BEEF)
+                .add(Items.COOKED_BEEF)
+                .add(Items.PORKCHOP)
+                .add(Items.COOKED_PORKCHOP)
+                .add(Items.MUTTON)
+                .add(Items.COOKED_MUTTON)
+                .add(Items.CHICKEN)
+                .add(Items.COOKED_CHICKEN)
+                .add(Items.RABBIT)
+                .add(Items.COOKED_RABBIT)
+                .add(Items.COD)
+                .add(Items.COOKED_COD)
+                .add(Items.SALMON)
+                .add(Items.COOKED_SALMON)
+                .add(Items.TROPICAL_FISH)
+                .add(Items.BREAD)
+                .add(Items.POTATO)
+                .add(Items.BAKED_POTATO)
+                .add(Items.CARROT)
+                .add(Items.GOLDEN_CARROT)
+                .add(Items.BEETROOT)
+                .add(Items.SWEET_BERRIES)
+                .add(Items.GLOW_BERRIES)
+                .add(Items.APPLE)
+                .add(Items.GOLDEN_APPLE)
+                .add(ModItems.TOMATO)
+                .add(ModItems.CHILI_PEPPER)
+                .add(ModItems.GRAPES)
+                .add(ModItems.IRON_BERRIES)
+                .add(ModItems.OLIVES)
+        ;
+        getOrCreateTagBuilder(ItemTags.CHICKEN_FOOD)
+                .add(ModItems.TOMATO_SEEDS)
+                .add(ModItems.CHILI_PEPPER_SEEDS)
+                .add(ModItems.GRAPE_SEEDS)
 
+        ;
+        getOrCreateTagBuilder(ModTags.Items.MODIFIERS)
+                .add(ModItems.HORSETAIL)
+                .add(ModItems.MARSH_MALLOW)
+        ;
+        getOrCreateTagBuilder(ModTags.Items.BOOZE_BOTTLES)
+                .add(ModItems.ALE_BOTTLE)
+                .add(ModItems.IRON_WINE_BOTTLE)
+                .add(ModItems.WINE_BOTTLE)
+                .add(ModItems.SWEET_BERRY_WINE_BOTTLE)
+                .add(ModItems.GLOW_BERRY_WINE_BOTTLE)
+                .add(ModItems.CIDER_BOTTLE)
+                .add(ModItems.AMBROSIA_BOTTLE)
+                .add(ModItems.RUM_BOTTLE)
+                .add(ModItems.MEAD_BOTTLE)
+        ;
+        getOrCreateTagBuilder(ItemTags.STONE_TOOL_MATERIALS)
+                .add(ModBlocks.COBBLED_SLATE.asItem())
+
+        ;
     }
 }

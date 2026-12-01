@@ -1,7 +1,7 @@
 package net.edu.resprouted.datagen;
 
 import net.edu.resprouted.block.ModBlocks;
-import net.edu.resprouted.block.custom.agriculture.BlueBerrieBush;
+import net.edu.resprouted.block.custom.agriculture.CustomBushBlock;
 import net.edu.resprouted.block.custom.agriculture.CustomMushroomBlock;
 import net.edu.resprouted.block.custom.agriculture.HerbBlock;
 import net.edu.resprouted.item.ModItems;
@@ -27,12 +27,16 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         super(dataOutput, registryLookup);
 
     }
-
     @Override
     public void generate() {
         RegistryWrapper.Impl<Enchantment> impl = this.registryLookup.getWrapperOrThrow(RegistryKeys.ENCHANTMENT);
+
         //SLATE
-        addDrop(ModBlocks.SLATE);
+        addDrop(ModBlocks.SLATE, drops(ModBlocks.SLATE, ModBlocks.COBBLED_SLATE));
+        addDrop(ModBlocks.COBBLED_SLATE);
+        addDrop(ModBlocks.COBBLED_SLATE_STAIRS);
+        addDrop(ModBlocks.COBBLED_SLATE_SLAB);
+        addDrop(ModBlocks.COBBLED_SLATE_WALL);
         addDrop(ModBlocks.POLISHED_SLATE);
         addDrop(ModBlocks.POLISHED_SLATE_STAIRS);
         addDrop(ModBlocks.POLISHED_SLATE_SLAB);
@@ -49,39 +53,60 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
 
         //STONE
         addDrop(ModBlocks.POLISHED_STONE);
+        addDrop(ModBlocks.POLISHED_STONE_SLAB);
+        addDrop(ModBlocks.POLISHED_STONE_STAIRS);
+        addDrop(ModBlocks.POLISHED_STONE_WALL);
         addDrop(ModBlocks.STONE_PILLAR);
+        addDrop(ModBlocks.GARGOYLE);
 
         //ANDESITE
         addDrop(ModBlocks.ANDESITE_BRICKS);
+        addDrop(ModBlocks.ANDESITE_BRICK_SLAB);
+        addDrop(ModBlocks.ANDESITE_BRICK_STAIRS);
+        addDrop(ModBlocks.ANDESITE_BRICK_WALL);
         addDrop(ModBlocks.CHISELED_ANDESITE);
         addDrop(ModBlocks.CRACKED_ANDESITE_BRICKS);
         addDrop(ModBlocks.ANDESITE_PILLAR);
 
         //DIORITE
         addDrop(ModBlocks.DIORITE_BRICKS);
+        addDrop(ModBlocks.DIORITE_BRICK_SLAB);
+        addDrop(ModBlocks.DIORITE_BRICK_STAIRS);
+        addDrop(ModBlocks.DIORITE_BRICK_WALL);
         addDrop(ModBlocks.CHISELED_DIORITE);
         addDrop(ModBlocks.CRACKED_DIORITE_BRICKS);
         addDrop(ModBlocks.DIORITE_PILLAR);
 
         //GRANITE
         addDrop(ModBlocks.GRANITE_BRICKS);
+        addDrop(ModBlocks.GRANITE_BRICK_SLAB);
+        addDrop(ModBlocks.GRANITE_BRICK_STAIRS);
+        addDrop(ModBlocks.GRANITE_BRICK_WALL);
         addDrop(ModBlocks.CHISELED_GRANITE);
         addDrop(ModBlocks.CRACKED_GRANITE_BRICKS);
         addDrop(ModBlocks.GRANITE_PILLAR);
 
         //SANDSTONE
-        addDrop(ModBlocks.POLISHED_SANDSTONE);
         addDrop(ModBlocks.SANDSTONE_BRICKS);
+        addDrop(ModBlocks.SANDSTONE_BRICK_SLAB);
+        addDrop(ModBlocks.SANDSTONE_BRICK_STAIRS);
+        addDrop(ModBlocks.SANDSTONE_BRICK_WALL);
         addDrop(ModBlocks.SANDSTONE_PILLAR);
 
         //RED SANDSTONE
-        addDrop(ModBlocks.POLISHED_RED_SANDSTONE);
         addDrop(ModBlocks.RED_SANDSTONE_BRICKS);
+        addDrop(ModBlocks.RED_SANDSTONE_BRICK_SLAB);
+        addDrop(ModBlocks.RED_SANDSTONE_BRICK_STAIRS);
+        addDrop(ModBlocks.RED_SANDSTONE_BRICK_WALL);
         addDrop(ModBlocks.RED_SANDSTONE_PILLAR);
 
         //WROUGHT IRON
         addDrop(ModBlocks.WROUGHT_IRON_BLOCK);
+        addDrop(ModBlocks.WROUGHT_IRON_BULB);
         addDrop(ModBlocks.CUT_WROUGHT_IRON_BLOCK);
+        addDrop(ModBlocks.CUT_WROUGHT_IRON_STAIRS);
+        addDrop(ModBlocks.CUT_WROUGHT_IRON_SLAB);
+        addDrop(ModBlocks.WROUGHT_IRON_BARS);
 
         //CLAY WALL
         addDrop(ModBlocks.CLAY_WALL);
@@ -146,7 +171,7 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.OLIVE_PRESSURE_PLATE);
         addDrop(ModBlocks.OLIVE_FENCE);
         addDrop(ModBlocks.OLIVE_FENCE_GATE);
-        addDrop(ModBlocks.OLIVE_DOOR, doorDrops(ModBlocks.IRONWOOD_DOOR));
+        addDrop(ModBlocks.OLIVE_DOOR, doorDrops(ModBlocks.OLIVE_DOOR));
         addDrop(ModBlocks.OLIVE_TRAPDOOR);
 
         //PAINTED PLANKS
@@ -167,6 +192,20 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.WHITE_PAINTED_PLANKS);
         addDrop(ModBlocks.YELLOW_PAINTED_PLANKS);
 
+        //CABINET
+        addDrop(ModBlocks.OAK_CABINET_BLOCK);
+        addDrop(ModBlocks.SPRUCE_CABINET_BLOCK);
+        addDrop(ModBlocks.BIRCH_CABINET_BLOCK);
+        addDrop(ModBlocks.JUNGLE_CABINET_BLOCK);
+        addDrop(ModBlocks.ACACIA_CABINET_BLOCK);
+        addDrop(ModBlocks.DARK_OAK_CABINET_BLOCK);
+        addDrop(ModBlocks.MANGROVE_CABINET_BLOCK);
+        addDrop(ModBlocks.CHERRY_CABINET_BLOCK);
+        addDrop(ModBlocks.CRIMSON_CABINET_BLOCK);
+        addDrop(ModBlocks.WARPED_CABINET_BLOCK);
+        addDrop(ModBlocks.IRONWOOD_CABINET_BLOCK);
+        addDrop(ModBlocks.OLIVE_CABINET_BLOCK);
+
         //CHAIN
         addDrop(ModBlocks.GOLDEN_CHAIN);
         addDrop(ModBlocks.COPPER_CHAIN);
@@ -183,7 +222,13 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.STAKE);
         addDrop(ModBlocks.CRUSHING_TUB);
         addDrop(ModBlocks.EVAPORATING_BASIN);
+        addDrop(ModBlocks.BREWING_BARREL);
 
+        //ALCHEMY
+        addDrop(ModBlocks.CONDENSER);
+        addDrop(ModBlocks.ADVANCED_CONDENSER);
+        addDrop(ModBlocks.RETORT);
+        addDrop(ModBlocks.ADVANCED_RETORT);
 
         //CHANDELIER
         addDrop(ModBlocks.CHANDELIER);
@@ -217,7 +262,376 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         addDrop(ModBlocks.WAXED_WEATHERED_COPPER_SOUL_LANTERN);
         addDrop(ModBlocks.WAXED_OXIDIZED_COPPER_SOUL_LANTERN);
 
-        addDrop(ModBlocks.APPLE_LEAVES, leavesDrops(ModBlocks.APPLE_LEAVES, ModBlocks.APPLE_SAPLING, 0.0625f));
+        //IRON CANDLE HOLDERS
+        addDrop(ModBlocks.IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.WHITE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_GRAY_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.GRAY_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLACK_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.BROWN_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.RED_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.ORANGE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.YELLOW_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIME_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.CYAN_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_BLUE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLUE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.PURPLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.MAGENTA_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.PINK_IRON_CANDLE_HOLDER);
+
+        addDrop(ModBlocks.DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.WHITE_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_GRAY_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.GRAY_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLACK_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.BROWN_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.RED_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.ORANGE_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.YELLOW_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIME_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.CYAN_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_BLUE_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLUE_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.PURPLE_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.MAGENTA_DOUBLE_IRON_CANDLE_HOLDER);
+        addDrop(ModBlocks.PINK_DOUBLE_IRON_CANDLE_HOLDER);
+
+        //GOLDEN CANDLE HOLDERS
+        addDrop(ModBlocks.GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.WHITE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_GRAY_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.GRAY_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLACK_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.BROWN_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.RED_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.ORANGE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.YELLOW_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIME_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.CYAN_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_BLUE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLUE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.PURPLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.MAGENTA_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.PINK_GOLDEN_CANDLE_HOLDER);
+
+        addDrop(ModBlocks.DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.WHITE_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_GRAY_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.GRAY_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLACK_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.BROWN_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.RED_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.ORANGE_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.YELLOW_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIME_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.CYAN_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_BLUE_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLUE_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.PURPLE_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.MAGENTA_DOUBLE_GOLDEN_CANDLE_HOLDER);
+        addDrop(ModBlocks.PINK_DOUBLE_GOLDEN_CANDLE_HOLDER);
+
+        //COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.PINK_COPPER_CANDLE_HOLDER);
+
+        //EXPOSED COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.EXPOSED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_PINK_COPPER_CANDLE_HOLDER);
+
+        //WEATHERED COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.WEATHERED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_PINK_COPPER_CANDLE_HOLDER);
+
+        //OXIDIZED COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.OXIDIZED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_PINK_COPPER_CANDLE_HOLDER);
+
+        //WAXED COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.WAXED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_PINK_COPPER_CANDLE_HOLDER);
+
+        //WAXED EXPOSED COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.WAXED_EXPOSED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_PINK_COPPER_CANDLE_HOLDER);
+
+        //WAXED WEATHERED COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.WAXED_WEATHERED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_PINK_COPPER_CANDLE_HOLDER);
+
+        //WAXED OXIDIZED COPPER CANDLE HOLDERS
+        addDrop(ModBlocks.WAXED_OXIDIZED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_WHITE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_LIGHT_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_GRAY_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_BLACK_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_BROWN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_RED_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_ORANGE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_YELLOW_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_LIME_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_GREEN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_CYAN_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_LIGHT_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_BLUE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_PURPLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_MAGENTA_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_PINK_COPPER_CANDLE_HOLDER);
+
+        //Unaffected
+        addDrop(ModBlocks.DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.PINK_DOUBLE_COPPER_CANDLE_HOLDER);
+
+        //Exposed
+        addDrop(ModBlocks.EXPOSED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.EXPOSED_PINK_DOUBLE_COPPER_CANDLE_HOLDER);
+
+        //Weathered
+        addDrop(ModBlocks.WEATHERED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WEATHERED_PINK_DOUBLE_COPPER_CANDLE_HOLDER);
+
+        //Oxidized
+        addDrop(ModBlocks.OXIDIZED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.OXIDIZED_PINK_DOUBLE_COPPER_CANDLE_HOLDER);
+
+        //Waxables
+        addDrop(ModBlocks.WAXED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_PINK_DOUBLE_COPPER_CANDLE_HOLDER);
+
+        addDrop(ModBlocks.WAXED_EXPOSED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_EXPOSED_PINK_DOUBLE_COPPER_CANDLE_HOLDER);
+
+        addDrop(ModBlocks.WAXED_WEATHERED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_WEATHERED_PINK_DOUBLE_COPPER_CANDLE_HOLDER);
+
+        addDrop(ModBlocks.WAXED_OXIDIZED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_WHITE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_LIGHT_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_GRAY_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_BLACK_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_BROWN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_RED_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_ORANGE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_YELLOW_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_LIME_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_GREEN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_CYAN_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_LIGHT_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_BLUE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_PURPLE_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_MAGENTA_DOUBLE_COPPER_CANDLE_HOLDER);
+        addDrop(ModBlocks.WAXED_OXIDIZED_PINK_DOUBLE_COPPER_CANDLE_HOLDER);
 
         //HERBS
         BlockStatePropertyLootCondition.Builder builder2 = BlockStatePropertyLootCondition.builder(ModBlocks.ALOE_VERA_BLOCK)
@@ -273,18 +687,19 @@ public class ModLootTableProvider extends FabricBlockLootTableProvider {
         this.addDrop(ModBlocks.CORE_ROOT, this.cropDrops(ModBlocks.CORE_ROOT, ModItems.CORE_ROOT, ModItems.CORE_ROOT, builder14));
 
         //BUSH
-        this.addDrop(ModBlocks.BLUE_BERRY_BUSH,
+        this.addDrop(ModBlocks.TEST_BERRY_BUSH,
                 block -> this.applyExplosionDecay(
                         block, LootTable.builder().pool(LootPool.builder().conditionally(
-                                                BlockStatePropertyLootCondition.builder(ModBlocks.BLUE_BERRY_BUSH).properties(StatePredicate.Builder.create().exactMatch(BlueBerrieBush.AGE, 3))
+                                                BlockStatePropertyLootCondition.builder(ModBlocks.TEST_BERRY_BUSH).properties(StatePredicate.Builder.create().exactMatch(CustomBushBlock.AGE, 3))
                                         )
-                                        .with(ItemEntry.builder(ModItems.BLUE_BERRIES))
+                                        .with(ItemEntry.builder(ModItems.TEST_BERRIES))
                                         .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(2.0F, 3.0F)))
                                         .apply(ApplyBonusLootFunction.uniformBonusCount(impl.getOrThrow(Enchantments.FORTUNE)))
                         ).pool(LootPool.builder().conditionally(
-                                        BlockStatePropertyLootCondition.builder(ModBlocks.BLUE_BERRY_BUSH).properties(StatePredicate.Builder.create().exactMatch(BlueBerrieBush.AGE, 2))
-                                ).with(ItemEntry.builder(ModItems.BLUE_BERRIES))
+                                        BlockStatePropertyLootCondition.builder(ModBlocks.TEST_BERRY_BUSH).properties(StatePredicate.Builder.create().exactMatch(CustomBushBlock.AGE, 2))
+                                ).with(ItemEntry.builder(ModItems.TEST_BERRIES))
                                 .apply(SetCountLootFunction.builder(UniformLootNumberProvider.create(1.0F, 2.0F)))
                                 .apply(ApplyBonusLootFunction.uniformBonusCount(impl.getOrThrow(Enchantments.FORTUNE))))));
+
     }
 }

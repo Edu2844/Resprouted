@@ -2,6 +2,7 @@ package net.edu.resprouted.util;
 
 import net.edu.resprouted.Resprouted;
 import net.minecraft.block.Block;
+import net.minecraft.fluid.Fluid;
 import net.minecraft.item.Item;
 import net.minecraft.registry.RegistryKeys;
 import net.minecraft.registry.tag.TagKey;
@@ -9,8 +10,10 @@ import net.minecraft.util.Identifier;
 
 public class ModTags {
     public static class Blocks {
+        public static final TagKey<Block> PRESERVES_FARMLAND = createTag("preserves_farmland");
         public static final TagKey<Block> FERTILE_SOILS = createTag("fertile_soils");
         public static final TagKey<Block> ALLOWS_GROWTH = createTag("allows_growth");
+        public static final TagKey<Block> EVAPORATING_BOOSTERS = createTag("evaporating_boosters");
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.of(RegistryKeys.BLOCK, Identifier.of(Resprouted.MOD_ID, name));
@@ -32,11 +35,29 @@ public class ModTags {
         public static final TagKey<Item> COPPER_NUGGET = createTag("copper_nugget");
         public static final TagKey<Item> DUSTS = createTag("dusts");
         public static final TagKey<Item> CROPS = createTag("crops");
+        public static final TagKey<Item> GLASS_BOTTLES = createTag("glass_bottles");
+        public static final TagKey<Item> FUELS = createTag("fuels");
+        public static final TagKey<Item> TALLOW = createTag("tallow");
         public static final TagKey<Item> CAN_BE_OILED = createTag("can_be_oiled");
-        public static final TagKey<Item> OLIVE_OILED = createTag("olive_oiled");
+        public static final TagKey<Item> MODIFIERS = createTag("modifiers");
+        public static final TagKey<Item> BOOZE_BOTTLES = createTag("booze_bottles");
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.of(RegistryKeys.ITEM, Identifier.of(Resprouted.MOD_ID, name));
+        }
+    }
+    public static class Fluids {
+        public static final TagKey<Fluid> HONEY = createTag("honey");
+        public static final TagKey<Fluid> IRON_BERRY_JUICE = createTag("iron_berry_juice");
+        public static final TagKey<Fluid> SWEET_BERRY_JUICE = createTag("sweet_berry_juice");
+        public static final TagKey<Fluid> GLOW_BERRY_JUICE = createTag("glow_berry_juice");
+        public static final TagKey<Fluid> GRAPE_JUICE = createTag("grape_juice");
+        public static final TagKey<Fluid> APPLE_JUICE = createTag("apple_juice");
+        public static final TagKey<Fluid> GOLDEN_APPLE_JUICE = createTag("golden_apple_juice");
+        public static final TagKey<Fluid> OLIVE_OIL = createTag("olive_oil");
+
+        private static TagKey<Fluid> createTag(String name) {
+            return TagKey.of(RegistryKeys.FLUID, Identifier.of(Resprouted.MOD_ID, name));
         }
     }
 }

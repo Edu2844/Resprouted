@@ -3,15 +3,15 @@
 	"id": "resprouted",
 	"version": "${version}",
 	"name": "Resprouted",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"description": "A spiritual successor of the famous rustic mod!",
 	"authors": [
-		"Me!"
+		"Edu2844!"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"sources": "https://github.com/Edu2844/Resprouted-1.21.1"
 	},
-	"license": "CC0-1.0",
+	"license": "MIT License",
 	"icon": "assets/resprouted/icon.png",
 	"environment": "*",
 	"entrypoints": {
@@ -23,6 +23,21 @@
 		],
 		"client": [
 			"net.edu.resprouted.ResproutedClient"
+		],
+		"rei_client": [
+			"net.edu.resprouted.compat.rei.REIClient"
+		],
+		"jei_mod_plugin": [
+			"net.edu.resprouted.compat.jei.JEIPlugin"
+		],
+		"appleskin": [
+			"net.edu.resprouted.compat.AppleSkinEventHandler"
+		],
+		"modmenu": [
+			"net.edu.resprouted.config.ResproutedModMenu"
+		],
+		"jade": [
+			"net.edu.resprouted.compat.jade.JadePlugin"
 		]
 	},
 	"mixins": [

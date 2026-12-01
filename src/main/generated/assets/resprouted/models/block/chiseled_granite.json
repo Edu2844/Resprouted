@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "resprouted:block/granite/chiseled_granite"
-  }
-}

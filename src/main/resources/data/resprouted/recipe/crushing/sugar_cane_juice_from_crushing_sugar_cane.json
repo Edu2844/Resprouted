@@ -1,0 +1,10 @@
+{
+  "type": "resprouted:crushing_tub",
+  "input_item": {
+    "item": "minecraft:sugar_cane"
+  },
+  "fluid_variant": {
+    "fluid": "resprouted:sugar_cane_juice_still"
+  },
+  "amount": 250
+}

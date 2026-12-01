@@ -1,0 +1,6 @@
+{
+  "parent": "resprouted:block/golden_lantern_hanging",
+  "textures": {
+    "lantern": "resprouted:block/golden_soul_lantern"
+  }
+}

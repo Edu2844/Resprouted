@@ -16,11 +16,12 @@ public class TomatoEntityRenderer extends EntityRenderer<ThrownTomatoEntity> {
     private final ItemRenderer itemRenderer;
     private final float scale;
 
-    public TomatoEntityRenderer(EntityRendererFactory.Context context) {
-        super(context);
-        this.itemRenderer = context.getItemRenderer();
+    public TomatoEntityRenderer(EntityRendererFactory.Context ctx) {
+        super(ctx);
+        this.itemRenderer = ctx.getItemRenderer();
         this.scale = 1.0f;
     }
+
     @Override
     public void render(ThrownTomatoEntity entity, float yaw, float tickDelta, MatrixStack matrices, VertexConsumerProvider vertexConsumers, int light) {
         matrices.push();
@@ -38,6 +39,7 @@ public class TomatoEntityRenderer extends EntityRenderer<ThrownTomatoEntity> {
         );
         matrices.pop();
     }
+
     @Override
     public Identifier getTexture(ThrownTomatoEntity entity) {
         return TEXTURE;

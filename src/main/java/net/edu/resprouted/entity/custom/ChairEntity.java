@@ -25,6 +25,7 @@ public class ChairEntity extends Entity {
     protected void writeCustomDataToNbt(NbtCompound nbt) {
 
     }
+
     @Override
     protected void removePassenger(Entity passenger) {
         super.removePassenger(passenger);

@@ -3,15 +3,31 @@
   "package": "net.edu.resprouted.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "CropBlockMixin",
-    "GlassBottleItemMixin",
-    "MushroomPlantBlockMixin",
-    "SugarCaneBlockMixin"
+    "boat.BoatDropsMixin",
+    "boat.BoatTypeMixin",
+    "boat.ChestBoatDropsMixin",
+    "gameplay.CropBlockMixin",
+    "gameplay.FarmlandBlockMixin",
+    "misc.FoodComponentMixin",
+    "gameplay.GlassBottleItemMixin",
+    "gameplay.HoneyBottleMixin",
+    "gameplay.LivingEntityMixin",
+    "gameplay.MilkBucketItemMixin",
+    "gameplay.MushroomPlantBlockMixin",
+    "misc.PlayerInventoryMixin",
+    "misc.ServerPlayerEntityMixin",
+    "gameplay.SugarCaneBlockMixin",
+    "helper.BlockEntityTypeAccessor"
   ],
   "injectors": {
     "defaultRequire": 1
   },
   "overwrites": {
     "requireAnnotations": true
-	}
+  },
+  "client": [
+    "render.BackgroundRendererMixin",
+    "render.RenderLayersMixin",
+    "render.WorldRendererMixin"
+  ]
 }

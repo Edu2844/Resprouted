@@ -21,26 +21,34 @@ public class HerbBlock extends CropBlock {
     public static final int MAX_AGE = 6;
     public static final IntProperty AGE = IntProperty.of("age", 0, 6);
     private static final VoxelShape[] SHAPE_TO_AGE = new VoxelShape[]{
-            Block.createCuboidShape(6.0F, 0.0F, 6.0F, 10.0F, 5.0F, 10.0F),  //Etapa 0
-            Block.createCuboidShape(5.0F, 0.0F, 5.0F, 11.0F, 6.0F, 11.0F),  //Etapa 1
-            Block.createCuboidShape(4.0F, 0.0F, 4.0F, 12.0F, 8.0F, 12.0F),  //Etapa 2
-            Block.createCuboidShape(3.0F, 0.0F, 3.0F, 13.0F, 11.0F, 13.0F), //Etapa 3
-            Block.createCuboidShape(3.0F, 0.0F, 3.0F, 13.0F, 12.0F, 13.0F), //Etapa 4
-            Block.createCuboidShape(3.0F, 0.0F, 3.0F, 13.0F, 13.0F, 13.0F), //Etapa 5
-            Block.createCuboidShape(3.0F, 0.0F, 3.0F, 13.0F, 14.0F, 13.0F), //Etapa 6
+            Block.createCuboidShape(6.0, 0.0, 6.0, 10.0, 5.0, 10.0),
+            Block.createCuboidShape(5.0, 0.0, 5.0, 11.0, 6.0, 11.0),
+            Block.createCuboidShape(4.0, 0.0, 4.0, 12.0, 8.0, 12.0),
+            Block.createCuboidShape(3.0, 0.0, 3.0, 13.0, 11.0, 13.0),
+            Block.createCuboidShape(3.0, 0.0, 3.0, 13.0, 12.0, 13.0),
+            Block.createCuboidShape(3.0, 0.0, 3.0, 13.0, 13.0, 13.0),
+            Block.createCuboidShape(3.0, 0.0, 3.0, 13.0, 14.0, 13.0),
     };
     public HerbBlock(Settings settings, Supplier<ItemConvertible> seedsSupplier) {
         super(settings);
         this.seedsSupplier = seedsSupplier;
     }
+
+    @Override
+    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
+        builder.add(AGE);
+    }
+
     @Override
     protected ItemConvertible getSeedsItem() {
         return  seedsSupplier.get();
     }
+
     @Override
     public IntProperty getAgeProperty() {
         return AGE;
     }
+
     @Override
     protected boolean canPlantOnTop(BlockState floor, BlockView world, BlockPos pos) {
         if(this == ModBlocks.ALOE_VERA_BLOCK) {
@@ -48,18 +56,12 @@ public class HerbBlock extends CropBlock {
         }
         return floor.isIn(ModTags.Blocks.FERTILE_SOILS)||floor.isIn(ModTags.Blocks.ALLOWS_GROWTH);
     }
+
     @Override
     public int getMaxAge() {
         return MAX_AGE;
     }
-    @Override
-    protected void appendProperties(StateManager.Builder<Block, BlockState> builder) {
-        builder.add(AGE);
-    }
-    @Override
-    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
-        return SHAPE_TO_AGE[this.getAge(state)];
-    }
+
     @Override
     protected void onEntityCollision(BlockState state, World world, BlockPos pos, Entity entity) {
         if(this == ModBlocks.WIND_THISTLE_BLOCK) {
@@ -74,5 +76,10 @@ public class HerbBlock extends CropBlock {
                 }
             }
         }
+    }
+
+    @Override
+    protected VoxelShape getOutlineShape(BlockState state, BlockView world, BlockPos pos, ShapeContext context) {
+        return SHAPE_TO_AGE[this.getAge(state)];
     }
 }
